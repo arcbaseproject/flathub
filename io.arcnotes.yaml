@@ -1,0 +1,27 @@
+app-id: io.arcbase.ArcNotes
+runtime: org.gnome.Platform
+runtime-version: "46"
+sdk: org.gnome.Sdk
+command: arcnotes
+finish-args:
+  - --share=network
+  - --filesystem=home
+  - --device=dri
+metadata:
+  name: ArcNotes
+  summary: A Tauri-based note-taking application
+  description: |
+    ArcNotes is a lightweight, cross-platform note-taking app built with Tauri and Vite.
+  license: MIT
+  homepage: https://github.com/arcbaseproject/ArcNotes
+  icon: io.arcbase.ArcNotes
+modules:
+  - name: arcnotes
+    buildsystem: simple
+    build-commands:
+      - npm install
+      - npm run build
+      - npm run tauri build
+    sources:
+      - type: dir
+        path: ../ArcNotes
